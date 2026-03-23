@@ -1,0 +1,53 @@
+name: Refresh Registry
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 14 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: https://example.com
+      NEXT_PUBLIC_MAINNET_RPC_URL: https://ethereum-rpc.publicnode.com
+      HBOT_MAINNET_RPC_URL: https://ethereum-rpc.publicnode.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh registry
+        run: npm run refresh:registry
+
+      - name: Verify refreshed build
+        run: |
+          npm run lint
+          npm run test
+          npm run build
+
+      - name: Open pull request with refreshed registry
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: codex/refresh-vesting-registry
+          commit-message: "chore: refresh HBOT vesting registry"
+          title: "chore: refresh HBOT vesting registry"
+          body: |
+            Automated registry refresh.
+
+            This PR was opened by the scheduled refresh workflow after regenerating the HBOT vesting registry and rerunning lint, tests, and the production build.
+          delete-branch: true

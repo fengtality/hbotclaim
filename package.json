@@ -1,17 +1,31 @@
 {
-  "name": "hbotclaimscaffold-1774010730-14574",
-  "version": "0.1.0",
-  "private": true,
+  "name": "hbotclaim",
+  "version": "1.0.0",
+  "description": "A claim-first dapp for discovering Hummingbot TokenVesting contracts and releasing unlocked HBOT.",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/caelator/hbotclaim.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "node .next/standalone/server.js",
+    "lint": "eslint",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke-check.mjs",
+    "inspect:vesting": "node scripts/inspect-vesting.mjs",
+    "refresh:registry": "node scripts/generate-vesting-registry.mjs"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.91.3",
+    "@walletconnect/ethereum-provider": "^2.23.8",
+    "lucide-react": "^0.577.0",
     "next": "16.2.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "viem": "^2.47.5",
+    "wagmi": "^3.5.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -21,6 +35,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.0"
   }
 }
